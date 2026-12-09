@@ -56,6 +56,17 @@
 | Icons | Lucide React |
 | Styling | CSS |
 
+
+## GitHub Pages deployment
+
+The project is published at [Bramble Operations Dashboard](https://mrchandrayee.github.io/bramble-operations-dashboard/).
+
+- Vite uses `/bramble-operations-dashboard/` as the production base path and `/` during local development.
+- The GitHub Actions workflow at `.github/workflows/deploy.yml` installs dependencies, runs the TypeScript/Vite production build, adds an SPA fallback, and deploys the `dist/` directory.
+- In **Repository Settings → Pages → Build and deployment**, select **GitHub Actions** as the source.
+
+The source entry `/src/main.tsx` in `index.html` is intentional: Vite rewrites it to a built, hashed asset during production builds. The deployed HTML must reference JavaScript and CSS under `/bramble-operations-dashboard/assets/`, not request `/src/main.tsx` directly.
+
 ## Run locally
 
 **Requirements:** Node.js 18 or later and npm.
